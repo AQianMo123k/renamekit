@@ -1,8 +1,12 @@
 # renamekit
 
+[![CI](https://github.com/AQianMo123k/renamekit/actions/workflows/ci.yml/badge.svg)](https://github.com/AQianMo123k/renamekit/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **安全、可脚本化的批量文件重命名工具**：默认只预览，自动检测冲突，一条命令撤销上一次重命名。
 
-renamekit 是一个纯 Python 编写的命令行小工具（只使用标准库），专注解决日常批量改名的麻烦，同时尽量避免误改、覆盖数据。
+renamekit 是一个纯 Python 编写的命令行小工具（只使用标准库），并提供可选的 Tkinter 桌面窗口，专注解决日常批量改名的麻烦，同时尽量避免误改、覆盖数据。
 
 ## 特性
 
@@ -12,8 +16,9 @@ renamekit 是一个纯 Python 编写的命令行小工具（只使用标准库�
 - **冲突检测**：拒绝覆盖已存在的文件，也拒绝多个文件映射到同一目标；`--on-conflict skip` 可跳过冲突文件。
 - **两阶段执行**：支持 `a -> b`、`b -> a` 这类链式和互换改名，出错时尽力回滚。
 - **撤销**：每次 `--apply` 都会写入 `.renamekit-undo.json`，用 `renamekit undo` 一键还原。
+- **可选桌面界面**：`renamekit gui` 提供相同的预览、冲突高亮、执行和撤销流程。
 - **安全默认**：递归时跳过符号链接、`.git`、`.svn`、`node_modules` 和虚拟环境；撤销记录本身不会被当作待改名的文件。
-- **零依赖**：支持 Windows、macOS、Linux，Python 3.9+。
+- **零运行时依赖**：命令行版本只用标准库，支持 Windows、macOS、Linux 和 Python 3.9+；桌面界面额外使用标准库 Tkinter。
 
 ## 安装
 
@@ -31,6 +36,10 @@ python -m pip install .
 pipx install .
 ```
 
+桌面界面需要 Tkinter。官方 Windows、macOS Python 安装包通常自带；部分
+Linux 发行版需要单独安装（例如 `sudo apt install python3-tk`）。可以用
+`python -m tkinter` 检查是否可用。
+
 ## 快速开始
 
 ```bash
@@ -45,11 +54,18 @@ renamekit undo "C:\photos"
 renamekit undo "C:\photos" --apply
 ```
 
+也可以打开桌面窗口完成同样的流程：
+
+```bash
+renamekit gui "C:\photos"
+```
+
 ## 用法
 
 ```text
 renamekit [DIRECTORY] [options]
 renamekit undo [DIRECTORY] [--apply]
+renamekit gui [DIRECTORY]
 ```
 
 `DIRECTORY` 默认是当前目录。变换按固定顺序执行：
@@ -84,6 +100,26 @@ renamekit undo [DIRECTORY] [--apply]
 
 更多示例和英文完整说明见 [README.md](README.md)。
 
+详细使用说明（含筛选细节和常见问题）见
+[docs/USAGE.zh-CN.md](docs/USAGE.zh-CN.md)（[English](docs/USAGE.md)）。
+
+## 桌面界面
+
+![renamekit 桌面界面](docs/screenshot.png)
+
+```bash
+renamekit gui
+renamekit gui "C:\photos"
+```
+
+在窗口中填写与命令行相同的改名规则，可选筛选和排序，然后点击
+**Preview**。在确认 **Apply** 之前不会改动任何文件。冲突行会高亮，且
+**Apply** 保持禁用；预览后修改规则或筛选条件会清空表格，需要重新预览。
+**Undo last** 可恢复该目录最近一次执行。
+
+预览、执行和撤销调用与命令行相同的核心函数，包含冲突检查与两阶段移动。
+详见 [docs/USAGE.zh-CN.md](docs/USAGE.zh-CN.md#桌面界面)。
+
 ## 安全说明
 
 - 默认只预览，加 `--apply` 才会改名；
@@ -91,6 +127,13 @@ renamekit undo [DIRECTORY] [--apply]
 - 先改成临时名再改成目标名，支持链式和互换改名；
 - 每次执行写入撤销记录，只保留最近一次；
 - 撤销记录中的路径会做越界校验。
+
+## 限制
+
+- 只重命名普通文件，不处理目录。
+- 每个目录只有一个撤销槽位，没有重做。
+- 桌面界面为可选组件，需要 Tkinter 和图形显示；暂时没有保存预设和多次撤销历史。
+- 桌面界面同步扫描目录：目录非常大时窗口会短暂无响应。
 
 ## 开发
 
@@ -100,6 +143,7 @@ python -m pytest
 ```
 
 欢迎贡献代码，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+实现细节见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 许可
 

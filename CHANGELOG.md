@@ -8,9 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Planned
 
-- Optional desktop GUI built on the same core logic
 - Saved rename presets
 - Multiple undo history entries per directory
+
+## [0.2.0] - 2026-12-15
+
+### Added
+
+- Optional Tkinter desktop interface: `renamekit gui [DIRECTORY]`
+- GUI preview table, conflict highlighting, apply confirmation, and undo
+- GUI tests that skip automatically when Tk or a display is unavailable
+- Usage and architecture documentation, plus an interface screenshot
+
+### Changed
+
+- CI runs Python 3.10, 3.12, and 3.14 on Ubuntu 24.04, Windows, and macOS
+- CI also covers Python 3.9 on Windows and macOS, where prebuilt versions are
+  still published
+- CI actions updated to `actions/checkout@v7` and `actions/setup-python@v7`
 
 ## [0.1.0] - 2026-12-15
 

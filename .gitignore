@@ -12,6 +12,7 @@ env/
 
 # Test and local tooling
 .pytest_cache/
+pytest-of-*/
 .testdeps/
 .tmp/
 

@@ -1,13 +1,16 @@
-## Summary
+## What changed
 
-<!-- What changed and why? -->
+Describe the change and why it is needed.
 
-## Testing
+## How it was tested
 
-<!-- Commands you ran, e.g. python -m pytest -->
+- [ ] `python -m pytest` passes locally
+- [ ] New or updated tests cover behavior changes
+- [ ] README/docs updated for user-facing changes
 
-## Checklist
+## Safety checklist
 
-- [ ] Tests added or updated
-- [ ] Documentation updated (README.md / README.zh-CN.md)
-- [ ] Default behavior stays safe (no renames without `--apply`)
+- [ ] Default behavior remains preview-only
+- [ ] Conflict checks and execution safety still live in `core.py`
+- [ ] No new third-party runtime dependencies
+- [ ] No real personal paths or data in the diff

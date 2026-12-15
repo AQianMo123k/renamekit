@@ -4,20 +4,31 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.9", "3.12"]
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+        python-version: ["3.10", "3.12", "3.14"]
+        include:
+          # actions/python-versions no longer publishes Python 3.9 builds
+          # for current Ubuntu images, so the minimum is covered on Windows
+          # and macOS. Ubuntu runs the newer versions above.
+          - os: windows-latest
+            python-version: "3.9"
+          - os: macos-latest
+            python-version: "3.9"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 

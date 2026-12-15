@@ -1,8 +1,12 @@
 # renamekit
 
+[![CI](https://github.com/AQianMo123k/renamekit/actions/workflows/ci.yml/badge.svg)](https://github.com/AQianMo123k/renamekit/actions/workflows/ci.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **Safe, scriptable batch file renaming** — preview every change first, catch collisions before they happen, and undo the last run in one command.
 
-renamekit is a small command-line tool written in pure Python (standard library only). It is designed for the everyday messy job of renaming many files at once without risking your data.
+renamekit is a small command-line tool written in pure Python (standard library only), with an optional Tkinter desktop window. It is designed for the everyday messy job of renaming many files at once without risking your data.
 
 ## Features
 
@@ -12,8 +16,9 @@ renamekit is a small command-line tool written in pure Python (standard library 
 - **Conflict detection** — refuses to overwrite existing files or let two files map to the same target. `--on-conflict skip` drops the conflicting files instead.
 - **Two-phase execution** — chains and swaps such as `a -> b`, `b -> a` work correctly and are rolled back on error.
 - **Undo** — every successful `--apply` writes `.renamekit-undo.json`; `renamekit undo` restores the previous names.
+- **Optional desktop interface** — `renamekit gui` offers the same preview, conflict highlighting, apply, and undo flow in Tkinter.
 - **Safe defaults** — symlinks, `.git`, `.svn`, `node_modules`, and virtual environments are skipped when recursing; the undo journal is never treated as a rename candidate.
-- **Zero dependencies** — runs on Python 3.9+ on Windows, macOS, and Linux.
+- **Zero runtime dependencies** — the CLI runs on Python 3.9+ on Windows, macOS, and Linux using only the standard library; the GUI additionally uses stdlib Tkinter.
 
 ## Installation
 
@@ -37,6 +42,11 @@ For development, install in editable mode with the test dependency:
 python -m pip install -e ".[dev]"
 ```
 
+The desktop interface needs Tkinter, which ships with the official Windows and
+macOS Python installers. On some Linux distributions install it separately
+(for example `sudo apt install python3-tk`). Check availability with
+`python -m tkinter`.
+
 ## Quick start
 
 ```bash
@@ -49,6 +59,12 @@ renamekit "C:\photos" --ext .jpg --replace IMG_ holiday_ --apply
 # 3. Changed your mind? Preview the undo, then restore
 renamekit undo "C:\photos"
 renamekit undo "C:\photos" --apply
+```
+
+Or use the desktop window for the same workflow:
+
+```bash
+renamekit gui "C:\photos"
 ```
 
 Example preview:
@@ -64,6 +80,7 @@ Dry run: 2 rename(s) planned. Re-run with --apply to perform them.
 ```text
 renamekit [DIRECTORY] [options]
 renamekit undo [DIRECTORY] [--apply]
+renamekit gui [DIRECTORY]
 ```
 
 `DIRECTORY` defaults to the current directory.
@@ -130,6 +147,28 @@ renamekit undo ./data --apply
 
 Note: this project uses [Python's `re` syntax](https://docs.python.org/3/library/re.html). Use quotes around patterns and replacements in your shell so they reach renamekit unchanged.
 
+For a deeper walkthrough, including filtering details and troubleshooting,
+see [docs/USAGE.md](docs/USAGE.md) ([中文](docs/USAGE.zh-CN.md)).
+
+## Desktop interface
+
+![renamekit desktop interface](docs/screenshot.png)
+
+```bash
+renamekit gui
+renamekit gui "C:\photos"
+```
+
+Fill in the same rename rules as the CLI, optionally filter and sort, then
+click **Preview**. Nothing changes until you confirm **Apply**. Conflicting
+rows are highlighted and Apply stays disabled; editing a rule or filter clears
+the preview until you preview again. **Undo last** restores the most recent
+apply in that folder.
+
+Preview, apply, and undo call the same core functions as the CLI, including
+conflict checks and the two-phase move. See
+[docs/USAGE.md](docs/USAGE.md#desktop-interface) for details.
+
 ## Safety model
 
 - **Nothing happens without `--apply`.** The default command is a preview.
@@ -143,8 +182,9 @@ Note: this project uses [Python's `re` syntax](https://docs.python.org/3/library
 
 - Only regular files are renamed; directories are not.
 - One undo slot per directory, and undo has no redo.
-- Rename rules are passed on the command line; saving named presets is on the roadmap.
-- There is no GUI yet (planned). The core logic is UI-agnostic, so one can be added without duplicating safety checks.
+- Rename rules are entered for each run; saving named presets is on the roadmap.
+- The desktop interface is optional and requires Tkinter and a display; it has no saved presets or multi-step undo history yet.
+- GUI previews are synchronous: very large folders block the window while they are scanned.
 
 ## Development
 
@@ -153,7 +193,11 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-The test suite runs on Linux, macOS, and Windows via GitHub Actions. Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+The test suite runs on Linux, macOS, and Windows via GitHub Actions. GUI tests
+skip automatically when Tk or a display is unavailable. Contributions are
+welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+For implementation details, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## License
 

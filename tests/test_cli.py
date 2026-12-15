@@ -1,4 +1,6 @@
 from pathlib import Path
+import sys
+import types
 
 from renamekit.cli import main
 
@@ -93,3 +95,29 @@ def test_recursive_and_prefix(tmp_path):
     assert code == 0
     assert (tmp_path / "a" / "x_one.txt").exists()
     assert (tmp_path / "b" / "x_two.txt").exists()
+
+
+def test_gui_dispatch_passes_resolved_directory(monkeypatch, tmp_path):
+    called = {}
+
+    def fake_launch(directory):
+        called["directory"] = directory
+        return 0
+
+    monkeypatch.setitem(
+        sys.modules, "renamekit.gui", types.SimpleNamespace(launch=fake_launch)
+    )
+    assert main(["gui", str(tmp_path)]) == 0
+    assert called["directory"] == tmp_path.resolve()
+
+
+def test_gui_rejects_missing_directory(tmp_path, capsys):
+    missing = tmp_path / "missing"
+    assert main(["gui", str(missing)]) == 1
+    assert "not a directory" in capsys.readouterr().err
+
+
+def test_gui_reports_missing_tkinter(monkeypatch, tmp_path, capsys):
+    monkeypatch.setitem(sys.modules, "renamekit.gui", None)
+    assert main(["gui", str(tmp_path)]) == 1
+    assert "needs Tkinter" in capsys.readouterr().err
