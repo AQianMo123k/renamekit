@@ -1,6 +1,7 @@
 # renamekit
 
 [![CI](https://github.com/AQianMo123k/renamekit/actions/workflows/ci.yml/badge.svg)](https://github.com/AQianMo123k/renamekit/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/AQianMo123k/renamekit?display_name=tag)](https://github.com/AQianMo123k/renamekit/releases)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -29,6 +30,9 @@ git clone https://github.com/AQianMo123k/renamekit.git
 cd renamekit
 python -m pip install .
 ```
+
+Release notes are in [CHANGELOG.md](CHANGELOG.md) and on the
+[releases page](https://github.com/AQianMo123k/renamekit/releases).
 
 Or use [pipx](https://pipx.pypa.io/) if you want it in its own isolated environment:
 

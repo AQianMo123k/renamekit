@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - GUI preview table, conflict highlighting, apply confirmation, and undo
 - GUI tests that skip automatically when Tk or a display is unavailable
 - Usage and architecture documentation, plus an interface screenshot
+- Release checklist and package manifest for source distributions
 
 ### Changed
 
@@ -26,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - CI also covers Python 3.9 on Windows and macOS, where prebuilt versions are
   still published
 - CI actions updated to `actions/checkout@v7` and `actions/setup-python@v7`
+- Packaging metadata uses the SPDX MIT license expression and includes
+  changelog and documentation links
 
 ## [0.1.0] - 2026-12-15
 

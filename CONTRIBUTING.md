@@ -46,5 +46,7 @@ Never attach files containing personal data. A small synthetic example is best.
    when Tk or a display is unavailable.
 3. Describe what changed, why, and how you tested it.
 
+Maintainers cutting a release can follow [docs/RELEASING.md](docs/RELEASING.md).
+
 By contributing, you agree that your contributions are licensed under the MIT
 License.
